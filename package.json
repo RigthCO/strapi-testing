@@ -1,0 +1,28 @@
+{
+    "name": "strapi-testing",
+    "version": "0.0.1",
+    "description": "A package that allows to create tests for Strapi v5",
+    "keywords": [
+        "strapi",
+        "test",
+        "testing",
+        "tests"
+    ],
+    "type": "commonjs",
+    "main": "/src/index.js",
+    "scripts": {
+    },
+    "peerDependencies": {
+        "@strapi/strapi": "^5.20.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+ssh://git@github.com/RigthCO/strapi-testing.git"
+    },
+    "bugs": {
+        "url": "https://github.com/RigthCO/strapi-testing/issues"
+    },
+    "homepage": "https://github.com/RigthCO/strapi-testing#readme",
+    "license": "MIT",
+    "author": "Bruno RightCO <bruno.ascencao@ntweb.pt>"
+}
