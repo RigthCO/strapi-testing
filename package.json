@@ -1,19 +1,18 @@
 {
-    "name": "strapi-testing",
+    "name": "strapi-testing-setup",
     "version": "0.0.1",
-    "description": "A package that allows to create tests for Strapi v5",
+    "description": "A package that allows to setup Strapi v5 for testing",
     "keywords": [
         "strapi",
         "test",
         "testing",
         "tests"
     ],
-    "type": "commonjs",
-    "main": "/src/index.js",
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
     "scripts": {
-    },
-    "peerDependencies": {
-        "@strapi/strapi": "^5.20.0"
+        "build": "tsup ./src/index.ts"
     },
     "repository": {
         "type": "git",
@@ -24,5 +23,12 @@
     },
     "homepage": "https://github.com/RigthCO/strapi-testing#readme",
     "license": "MIT",
-    "author": "Bruno RightCO <bruno.ascencao@ntweb.pt>"
+    "author": "Bruno RightCO <bruno.ascencao@ntweb.pt>",
+    "peerDependencies": {
+        "@strapi/strapi": "^5.10.0"
+    },
+    "devDependencies": {
+        "tsup": "^8.5.1",
+        "typescript": "^5.9.3"
+    }
 }
