@@ -1,6 +1,6 @@
 {
     "name": "strapi-testing-setup",
-    "version": "0.0.1",
+    "version": "0.0.4",
     "description": "A package that allows to setup Strapi v5 for testing",
     "keywords": [
         "strapi",
@@ -16,12 +16,12 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+ssh://git@github.com/RigthCO/strapi-testing.git"
+        "url": "git+ssh://git@github.com/RigthCO/strapi-testing-setup.git"
     },
     "bugs": {
-        "url": "https://github.com/RigthCO/strapi-testing/issues"
+        "url": "https://github.com/RigthCO/strapi-testing-setup/issues"
     },
-    "homepage": "https://github.com/RigthCO/strapi-testing#readme",
+    "homepage": "https://github.com/RigthCO/strapi-testing-setup#readme",
     "license": "MIT",
     "author": "Bruno RightCO <bruno.ascencao@ntweb.pt>",
     "peerDependencies": {
