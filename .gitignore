@@ -1,29 +1,11 @@
 # Dependency directories
-node_modules/
-
-# TypeScript cache
-*.tsbuildinfo
-
-# Optional npm cache directory
-.npm
-
-# Optional eslint cache
-.eslintcache
-
-# Optional stylelint cache
-.stylelintcache
+/node_modules
 
 # Output of 'npm pack'
 *.tgz
 
-# dotenv environment variable files
-.env
-.env.*
-!.env.example
-
 # Build output
-out
-dist
+/dist
 
 # Package lock
 package-lock.json
