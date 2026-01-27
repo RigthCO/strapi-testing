@@ -1,4 +1,4 @@
-import{ mkdtemp, rm } from "fs/promises"
+import { mkdtemp, rm } from "fs/promises"
 import { tmpdir } from "os"
 import { join } from "path"
 import type { Knex } from "knex"
@@ -18,7 +18,7 @@ export class MySQLClient implements DBClient {
         uConfig.connection.database = DBNAME_PREFIX + uConfig.connection.database
     }
 
-    async start(config: Knex.Config) {
+    async clone(config: Knex.Config) {
         if( !config?.connection || typeof config.connection === "string" || !("database" in config.connection) || !("user" in config.connection) ) {
             throw new Error("Invalid Knex when cloning MySQL database")
         }
@@ -34,7 +34,7 @@ export class MySQLClient implements DBClient {
             await exec(`mysqladmin ${usrpwd} create ${config.connection.database}`) /* Creates testing db */
         } catch(e) {}
 
-        // Creates temporary folder
+        // Creates temporary folder that will store the db dump
         const tmp = await mkdtemp(join(tmpdir(), TMP_FOLDER))
         // Dumps original db (without the prefix) into a temporarty .sql file
         await exec(`mysqldump ${usrpwd} ${String(config.connection.database).replace(DBNAME_PREFIX, "")} > ${tmp}\\${TMP_DB}`)
@@ -46,7 +46,7 @@ export class MySQLClient implements DBClient {
         await rm(tmp, { force: true, recursive: true })
     }
 
-    async stop(config: Knex.Config) {
+    async destroy(config: Knex.Config) {
         if( !config?.connection || typeof config.connection === "string" || !("database" in config.connection) || !("user" in config.connection) ) {
             throw new Error("Invalid Knex when deleting cloned MySQL database")
         }
