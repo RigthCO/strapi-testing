@@ -1,5 +1,7 @@
 /src
 /node_modules
 
+*.tgz
+
 tsconfig.json
 tsup.config.ts
