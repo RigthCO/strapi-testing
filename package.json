@@ -1,6 +1,6 @@
 {
     "name": "strapi-testing-setup",
-    "version": "0.0.4",
+    "version": "0.0.5",
     "description": "A package that allows to setup Strapi v5 for testing",
     "keywords": [
         "strapi",
@@ -12,7 +12,9 @@
     "module": "./dist/index.mjs",
     "types": "./dist/index.d.ts",
     "scripts": {
-        "build": "tsup ./src/index.ts"
+        "build": "tsup ./src/index.ts",
+        "pack": "npm run build && npm pack",
+        "publish": "npm run build && npm publish"
     },
     "repository": {
         "type": "git",
@@ -25,7 +27,7 @@
     "license": "MIT",
     "author": "Bruno RightCO <bruno.ascencao@ntweb.pt>",
     "peerDependencies": {
-        "@strapi/strapi": "^5.10.0"
+        "@strapi/strapi": "^5.12.2"
     },
     "devDependencies": {
         "tsup": "^8.5.1",

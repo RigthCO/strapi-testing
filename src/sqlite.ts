@@ -16,7 +16,7 @@ export class SQLiteClient implements DBClient {
         uConfig.connection.filename = join(parsed.dir, DBNAME_PREFIX + parsed.base)
     }
 
-    async start(config: Knex.Config) {
+    async clone(config: Knex.Config) {
         if( !config?.connection || typeof config.connection === "string" || !("filename" in config.connection) ) {
             throw new Error("Invalid Knex when cloning SQLite database")
         }
@@ -25,7 +25,7 @@ export class SQLiteClient implements DBClient {
         await copyFile(String(config.connection.filename).replace(DBNAME_PREFIX, ""), config.connection.filename)
     }
 
-    async stop(config: Knex.Config) {
+    async destroy(config: Knex.Config) {
         if( !config?.connection || typeof config.connection === "string" || !("filename" in config.connection) ) {
             throw new Error("Invalid Knex when deleting cloned SQLite database")
         }

@@ -11,12 +11,12 @@ export interface DBClient {
     /**
      * Executed before Strapi starts. Creates a testing database being a clone of the original database configured to connect to.
      */
-    start(config: Knex.Config): Promise<void>
+    clone(config: Knex.Config): Promise<void>
 
     /**
      * Executed after strapi is destroyed. Cleans up the testing database and deletes it.
      */
-    stop(config: Knex.Config): Promise<void>
+    destroy(config: Knex.Config): Promise<void>
 }
 
 export class DBClientFactory {
